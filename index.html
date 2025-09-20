@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Thoughts Are Information, Not Instructions</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 200, 255, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            margin-bottom: 50px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out, textGlow 2s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            margin: 40px 0;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.5), transparent);
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #2d3748;
+            border: none;
+            padding-bottom: 0;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .section p {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            color: #2d3748;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .thought-example {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-left: 5px solid transparent;
+            border-image: linear-gradient(135deg, #667eea, #764ba2) 1;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .thought-example:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .thought-example::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.02), rgba(118, 75, 162, 0.02));
+            pointer-events: none;
+        }
+
+        .thought-type {
+            font-weight: 600;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .old-way, .new-way {
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 12px;
+            position: relative;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .old-way {
+            background: linear-gradient(135deg, rgba(255, 99, 99, 0.1), rgba(255, 153, 153, 0.05));
+            border: 1px solid rgba(255, 99, 99, 0.2);
+            box-shadow: 0 4px 15px rgba(255, 99, 99, 0.1);
+        }
+
+        .new-way {
+            background: linear-gradient(135deg, rgba(24, 144, 255, 0.1), rgba(153, 214, 255, 0.05));
+            border: 1px solid rgba(24, 144, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(24, 144, 255, 0.1);
+        }
+
+        .old-way:hover, .new-way:hover {
+            transform: scale(1.02);
+        }
+
+        .interactive-section {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .thought-bubble {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 25px 35px;
+            margin: 20px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: 500;
+            font-size: 1.05rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .thought-bubble::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            padding: 2px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: xor;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .thought-bubble:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(102, 126, 234, 0.3),
+                0 0 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .thought-bubble:hover::before {
+            opacity: 1;
+        }
+
+        .thought-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 35px;
+            width: 0;
+            height: 0;
+            border: 12px solid transparent;
+            border-top-color: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .thought-bubble:hover::after {
+            border-top-color: #667eea;
+            bottom: -15px;
+        }
+
+        .explanation {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transition: all 0.6s ease;
+            transform: translateY(20px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .explanation.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .thoughts-container {
+            margin-top: 40px;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            color: #4a5568;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 30px;
+            padding: 2px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: xor;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .tab-btn:hover::before {
+            opacity: 0.7;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 
+                0 15px 35px rgba(102, 126, 234, 0.3),
+                0 0 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .search-container {
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        #thoughtSearch {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            color: #2d3748;
+        }
+
+        #thoughtSearch::placeholder {
+            color: #a0aec0;
+        }
+
+        #thoughtSearch:focus {
+            outline: none;
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.1),
+                0 0 0 4px rgba(102, 126, 234, 0.1);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .thought-category {
+            display: none;
+        }
+
+        .thought-category.active {
+            display: block;
+            animation: fadeInCategory 0.6s ease-out;
+        }
+
+        .thought-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        .thought-category h3::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .thought-grid {
+            display: grid;
+            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        }
+
+        .thought-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thought-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .thought-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.15),
+                0 0 30px rgba(102, 126, 234, 0.1);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .thought-card:hover::before {
+            opacity: 1;
+        }
+
+        .thought-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            text-align: center;
+            border-left: 4px solid transparent;
+            border-image: linear-gradient(135deg, #667eea, #764ba2) 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .instruction, .information {
+            margin: 15px 0;
+            padding: 18px;
+            border-radius: 15px;
+            font-size: 1rem;
+            line-height: 1.5;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .instruction {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(255, 153, 153, 0.08));
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            color: #c92a2a;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.1);
+        }
+
+        .information {
+            background: linear-gradient(135deg, rgba(24, 144, 255, 0.15), rgba(153, 214, 255, 0.08));
+            border: 1px solid rgba(24, 144, 255, 0.2);
+            color: #0050b3;
+            box-shadow: 0 5px 20px rgba(24, 144, 255, 0.1);
+        }
+
+        .instruction:hover, .information:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .instruction strong, .information strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .cta {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 50px rgba(102, 126, 234, 0.3),
+                0 0 40px rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            border: none;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            color: #667eea;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin: 15px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(255, 255, 255, 0.3);
+            background: white;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(30deg); }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 20px rgba(102, 126, 234, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(118, 75, 162, 0.7), 0 0 40px rgba(240, 147, 251, 0.3); }
+        }
+
+        @keyframes fadeInCategory {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero {
+                padding: 60px 30px;
+            }
+            .container {
+                padding: 15px;
+            }
+            .section {
+                padding: 30px 25px;
+            }
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding: 15px;
+                gap: 10px;
+            }
+            .tab-btn {
+                flex-shrink: 0;
+                font-size: 0.9rem;
+                padding: 12px 18px;
+            }
+            .thought-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .thought-card {
+                padding: 20px;
+            }
+            .section h2 {
+                font-size: 2.2rem;
+            }
+            .thought-category h3 {
+                font-size: 2rem;
+            }
+            .cta h2 {
+                font-size: 2.2rem;
+            }
+            .cta {
+                padding: 40px 25px;
+            }
+        }
+
+        /* Add some subtle floating animation to cards */
+        .thought-card:nth-child(3n) {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 0s;
+        }
+
+        .thought-card:nth-child(3n+1) {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .thought-card:nth-child(3n+2) {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 4s;
+        }
+
+        /* Add scroll-triggered animations */
+        .section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .section.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Your Thoughts Are Information, Not Instructions</h1>
+            <p>Discover the liberating truth that changes how you relate to your mind</p>
+        </div>
+
+        <div class="section">
+            <h2>What Does This Mean?</h2>
+            <p>Every day, thousands of thoughts flow through your mind. Many of us treat these thoughts as commands we must obey or truths we must accept. But here's a revolutionary insight: thoughts are simply information your brain is processing, not instructions you must follow.</p>
+            
+            <p>Just as you wouldn't automatically act on every email in your inbox, you don't need to act on every thought in your mind. You can observe them, acknowledge them, and then choose your response consciously.</p>
+        </div>
+
+        <div class="section">
+            <h2>The Difference in Practice</h2>
+            
+            <div class="thought-example">
+                <div class="thought-type">Anxious Thought: "I'm going to fail this presentation"</div>
+                <div class="old-way">
+                    <strong>Treating it as instruction:</strong> "I must be right about failing. I should avoid the presentation or spend all night worrying about it."
+                </div>
+                <div class="new-way">
+                    <strong>Treating it as information:</strong> "My brain is alerting me that this presentation matters to me. I can prepare thoughtfully and acknowledge my nervousness without letting it control me."
+                </div>
+            </div>
+
+            <div class="thought-example">
+                <div class="thought-type">Self-Critical Thought: "I always mess things up"</div>
+                <div class="old-way">
+                    <strong>Treating it as instruction:</strong> "This must be true about me. I should give up trying."
+                </div>
+                <div class="new-way">
+                    <strong>Treating it as information:</strong> "My brain is in a self-critical mode right now. This thought doesn't define me or predict my future actions."
+                </div>
+            </div>
+
+            <div class="thought-example">
+                <div class="thought-type">Urge: "I need to check social media right now"</div>
+                <div class="old-way">
+                    <strong>Treating it as instruction:</strong> Immediately reaching for your phone without question.
+                </div>
+                <div class="new-way">
+                    <strong>Treating it as information:</strong> "I notice an urge to check social media. I can acknowledge this urge and decide if it aligns with what I want to be doing right now."
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Try It Yourself</h2>
+            <div class="interactive-section">
+                <p>Click on these common thoughts and see how reframing them changes everything:</p>
+                
+                <div class="thought-bubble" onclick="showExplanation(1)">
+                    "I can't handle this"
+                </div>
+                <div class="thought-bubble" onclick="showExplanation(2)">
+                    "Everyone is judging me"
+                </div>
+                <div class="thought-bubble" onclick="showExplanation(3)">
+                    "I should be further along by now"
+                </div>
+                
+                <div id="explanation-1" class="explanation">
+                    <strong>Information, not instruction:</strong> "My brain is signaling that this situation feels overwhelming. This is useful information that I'm at my current capacity, but it doesn't mean I actually can't handle it or that I need to avoid it."
+                </div>
+                <div id="explanation-2" class="explanation">
+                    <strong>Information, not instruction:</strong> "My brain is alerting me that I care about how others perceive me. This is normal, but I don't need to assume everyone is actually judging me or change my behavior based on this assumption."
+                </div>
+                <div id="explanation-3" class="explanation">
+                    <strong>Information, not instruction:</strong> "My brain is comparing my current progress to some ideal timeline. This thought provides information about my values and desires, but doesn't mean I'm actually behind or failing."
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>The Science Behind It</h2>
+            <p>Neuroscience shows us that thoughts are simply neural activity - electrical and chemical signals in your brain. They're no more "true" or commanding than the background noise of your digestive system or heartbeat.</p>
+            
+            <p>Cognitive Behavioral Therapy (CBT), Acceptance and Commitment Therapy (ACT), and mindfulness practices all work with this principle: you are not your thoughts, and you don't have to be controlled by them.</p>
+            
+            <p>When you understand thoughts as information, you develop what psychologists call "cognitive defusion" - the ability to step back from your thoughts and see them clearly, rather than being tangled up in them.</p>
+        </div>
+
+        <div class="section">
+            <h2>Practical Steps</h2>
+            <p><strong>1. Notice and Name:</strong> When a strong thought arises, try saying "I'm having the thought that..." This simple phrase creates distance.</p>
+            
+            <p><strong>2. Thank Your Brain:</strong> "Thanks, brain, for that information." Acknowledge that your brain is trying to help, even when the thoughts aren't helpful.</p>
+            
+            <p><strong>3. Ask: "Is This Helpful?":</strong> Instead of asking if a thought is true, ask if believing it and acting on it serves your goals and values.</p>
+            
+            <p><strong>4. Choose Your Response:</strong> Remember that between any thought and your action, there's a space where you can choose. Use it.</p>
+            
+            <p><strong>5. Practice Observer Mind:</strong> Regularly spend time just watching your thoughts without engaging with them, like clouds passing in the sky.</p>
+        </div>
+
+        <div class="section">
+            <h2>100 Common Thoughts: Instructions vs Information</h2>
+            <p>Below is a comprehensive reference guide showing how we typically treat common thoughts as commands versus treating them as data. Click on any category to explore specific examples:</p>
+            
+            <div class="thoughts-container">
+                <div class="category-tabs">
+                    <button class="tab-btn active" onclick="showCategory('anxiety')">Anxiety & Worry</button>
+                    <button class="tab-btn" onclick="showCategory('self-critical')">Self-Critical</button>
+                    <button class="tab-btn" onclick="showCategory('social')">Social Anxiety</button>
+                    <button class="tab-btn" onclick="showCategory('performance')">Performance</button>
+                    <button class="tab-btn" onclick="showCategory('relationship')">Relationships</button>
+                    <button class="tab-btn" onclick="showCategory('future')">Future Worries</button>
+                    <button class="tab-btn" onclick="showCategory('past')">Past Regrets</button>
+                    <button class="tab-btn" onclick="showCategory('body')">Body & Health</button>
+                    <button class="tab-btn" onclick="showCategory('work')">Work & Career</button>
+                    <button class="tab-btn" onclick="showCategory('impulse')">Impulses & Urges</button>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="thoughtSearch" placeholder="Search for a specific thought..." onkeyup="searchThoughts()">
+                </div>
+
+                <div id="anxiety" class="thought-category active">
+                    <h3>Anxiety & Worry Thoughts</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"Something bad is going to happen"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Constantly scan for threats, avoid situations, stay hypervigilant</div>
+                            <div class="information">💡 <strong>As information:</strong> My brain is in protective mode right now, possibly due to stress or past experiences</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I can't handle this"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Avoid the situation, give up before trying, seek escape</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling overwhelmed and my brain is signaling I'm at capacity</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"What if I have a panic attack?"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Avoid places where panic attacks have happened, restrict activities</div>
+                            <div class="information">💡 <strong>As information:</strong> My brain is anticipating danger based on past experiences</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm going to mess this up"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Don't try, over-prepare to the point of paralysis, or self-sabotage</div>
+                            <div class="information">💡 <strong>As information:</strong> This situation matters to me and my brain is trying to help me prepare</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"Everyone will notice my anxiety"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Hide, avoid eye contact, leave social situations</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm self-conscious about my internal state right now</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I need to be in control of everything"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Micromanage, become rigid, stress about unpredictable events</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling uncertain and my brain craves predictability for safety</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"This feeling will never end"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Despair, believe the current state is permanent</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm in distress right now and my brain can't see past this moment</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I should have seen this coming"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Blame myself, try to predict every possible future scenario</div>
+                            <div class="information">💡 <strong>As information:</strong> My brain is trying to make sense of an unexpected situation</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm having a heart attack"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Rush to emergency room, become convinced of medical emergency</div>
+                            <div class="information">💡 <strong>As information:</strong> My body is experiencing anxiety symptoms that feel intense and scary</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I can't breathe"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Panic, hyperventilate, believe I'm suffocating</div>
+                            <div class="information">💡 <strong>As information:</strong> My breathing pattern has changed due to anxiety or stress</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="self-critical" class="thought-category">
+                    <h3>Self-Critical Thoughts</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm such an idiot"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Stop trying, give up on goals, avoid challenges</div>
+                            <div class="information">💡 <strong>As information:</strong> I made a mistake and my brain is expressing frustration</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I never do anything right"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become perfectionist or give up entirely</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm in a self-critical mood, possibly triggered by a recent setback</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm worthless"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Withdraw from relationships, stop pursuing goals</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm experiencing low self-worth, possibly due to depression or recent criticism</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I don't deserve good things"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Sabotage opportunities, reject compliments or help</div>
+                            <div class="information">💡 <strong>As information:</strong> My brain has learned to expect disappointment as protection</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm a failure"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Stop trying new things, see any setback as proof</div>
+                            <div class="information">💡 <strong>As information:</strong> I've experienced disappointment and my brain is generalizing</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm too sensitive"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Suppress emotions, avoid situations that might trigger feelings</div>
+                            <div class="information">💡 <strong>As information:</strong> I have strong emotional responses and may need different coping strategies</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I should be over this by now"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Rush healing process, judge myself for taking time</div>
+                            <div class="information">💡 <strong>As information:</strong> I have expectations about my recovery timeline that may be unrealistic</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm broken"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Believe I can't be helped or improved</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm struggling and may need support or different approaches</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I always mess up relationships"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Avoid getting close to people, expect relationships to fail</div>
+                            <div class="information">💡 <strong>As information:</strong> I've had some relationship challenges and my brain is trying to protect me</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm not smart enough"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Avoid intellectual challenges, don't speak up</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm comparing myself to others or feeling insecure about my abilities</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="social" class="thought-category">
+                    <h3>Social Anxiety Thoughts</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"Everyone is judging me"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Hide, avoid social situations, monitor every word and action</div>
+                            <div class="information">💡 <strong>As information:</strong> I care about social acceptance and my brain is scanning for rejection</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm being awkward"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become self-conscious, withdraw from conversation</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling uncertain about social dynamics right now</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"They think I'm weird"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Try to act "normal," suppress authentic self</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm worried about acceptance and belonging</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I don't belong here"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Leave early, don't participate fully</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling like an outsider in this group or situation</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I have nothing interesting to say"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Stay quiet, don't contribute to conversations</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling insecure about my conversational skills or value</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"They're talking about me"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become paranoid, avoid these people</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling self-conscious and my brain is interpreting ambiguous social cues as threatening</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I said something stupid"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Replay conversation endlessly, avoid that person</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm second-guessing myself and may be more self-critical than necessary</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I need to impress everyone"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Put on a performance, exhaust myself trying to be perfect</div>
+                            <div class="information">💡 <strong>As information:</strong> I value social connection and acceptance</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm invisible to others"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Believe I don't matter, withdraw further</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling overlooked and may need to advocate for myself differently</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll embarrass myself"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Avoid speaking up, don't take social risks</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm worried about making mistakes in social situations</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="performance" class="thought-category">
+                    <h3>Performance & Achievement Thoughts</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm not good enough"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Don't apply for opportunities, set low goals</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm comparing myself to a standard and feeling inadequate</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I have to be perfect"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Spend excessive time on tasks, never feel satisfied</div>
+                            <div class="information">💡 <strong>As information:</strong> I have high standards and may fear criticism or failure</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"If I fail, I'm a failure"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Avoid challenges, see any mistake as character flaw</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm conflating my performance with my identity</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I should be further along by now"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Rush progress, judge my timeline harshly</div>
+                            <div class="information">💡 <strong>As information:</strong> I have expectations about my progress that may not account for my unique circumstances</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"Everyone else has it figured out"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Feel behind, hide my struggles</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm comparing my inner experience to others' external appearances</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm an imposter"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Downplay achievements, fear being "found out"</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm questioning my qualifications or place in this role</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I can't make any mistakes"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become paralyzed by perfectionism</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling pressure to perform flawlessly</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I need to prove myself"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Overwork, seek constant validation</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling insecure about my value or capabilities</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm behind everyone else"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Panic about progress, make hasty decisions</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm comparing my timeline to others' and feeling pressure</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll disappoint people"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Over-promise, exhaust myself meeting expectations</div>
+                            <div class="information">💡 <strong>As information:</strong> I care about others' opinions and want to maintain relationships</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="relationship" class="thought-category">
+                    <h3>Relationship Thoughts</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"They're going to leave me"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become clingy, push them away first, or constantly seek reassurance</div>
+                            <div class="information">💡 <strong>As information:</strong> I have fears about abandonment, possibly from past experiences</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm not lovable"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Push people away, don't let anyone get close</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm struggling with self-worth and may need healing</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"They don't really care about me"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Withdraw, test the relationship, become resentful</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling insecure about this person's feelings toward me</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I need them to complete me"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become dependent, lose sense of self</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm seeking connection and may be avoiding some inner work</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I always choose the wrong people"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Stop dating, become cynical about relationships</div>
+                            <div class="information">💡 <strong>As information:</strong> I've had some challenging relationships and may need to examine my patterns</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm too needy"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Suppress my needs, become overly independent</div>
+                            <div class="information">💡 <strong>As information:</strong> I have emotional needs and may worry about being too much for others</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"They're better off without me"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Withdraw from relationships, self-isolate</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling low about myself and my contribution to others' lives</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I can't trust anyone"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Keep everyone at arm's length, become suspicious</div>
+                            <div class="information">💡 <strong>As information:</strong> I've been hurt before and my brain is trying to protect me</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I need to fix them"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Take responsibility for others' problems, become codependent</div>
+                            <div class="information">💡 <strong>As information:</strong> I care about this person and may be avoiding my own issues</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"If they knew the real me, they'd reject me"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Hide authentic self, maintain a facade</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm afraid of rejection and may struggle with self-acceptance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="future" class="thought-category">
+                    <h3>Future-Focused Worries</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll end up alone"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Settle for wrong relationships, become desperate</div>
+                            <div class="information">💡 <strong>As information:</strong> I value connection and have fears about my future social life</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll never achieve my dreams"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Give up on goals, become cynical</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling discouraged about my progress toward important goals</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll run out of money"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Hoard money, avoid spending on necessary things</div>
+                            <div class="information">💡 <strong>As information:</strong> I have concerns about financial security</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll get sick like my parent did"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become hypochondriac, avoid medical care from fear</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm worried about genetic predispositions and health</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll waste my life"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become paralyzed by choice, constantly change direction</div>
+                            <div class="information">💡 <strong>As information:</strong> I want my life to be meaningful and am afraid of regret</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll never be happy"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Stop trying to improve life, become hopeless</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm in a difficult period and can't envision feeling better</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll mess up my kids"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become overprotective or avoid having children</div>
+                            <div class="information">💡 <strong>As information:</strong> I care deeply about being a good parent and worry about my impact</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll never find someone"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become desperate in dating, or give up entirely</div>
+                            <div class="information">💡 <strong>As information:</strong> I desire partnership and am feeling discouraged about my romantic prospects</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"Technology will replace me"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Resist learning new skills, become anxious about career</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm concerned about staying relevant in a changing job market</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"The world is getting worse"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become depressed, withdraw from engagement</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm overwhelmed by negative news and feeling powerless</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="past" class="thought-category">
+                    <h3>Past-Focused Regrets</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"I should have done things differently"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Ruminate endlessly, regret past decisions</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm learning from experience and wish I had different knowledge then</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I wasted so much time"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Feel guilty about past, rush to make up for "lost" time</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm viewing my past through a current lens and judging harshly</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I hurt people"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Withdraw from relationships, punish myself</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm reflecting on past actions and feeling remorse</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I missed my chance"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Believe opportunities won't come again, feel hopeless</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm grieving a lost opportunity and may be seeing it as more unique than it was</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"If only I had..."</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Get stuck in counterfactual thinking</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm trying to make sense of past outcomes and learn from them</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I was so naive"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Judge my past self harshly, become cynical</div>
+                            <div class="information">💡 <strong>As information:</strong> I've grown and learned from experience</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I can't believe I trusted them"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become unable to trust anyone</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm processing betrayal and learning about trust</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I should have known better"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Blame myself for being deceived or making mistakes</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm applying current knowledge to past situations unfairly</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I ruined everything"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Believe I'm destructive, avoid taking risks</div>
+                            <div class="information">💡 <strong>As information:</strong> I made mistakes that had significant consequences and am processing guilt</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I could have prevented this"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Take excessive responsibility, feel guilty about outcomes</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm struggling with helplessness and trying to find control in retrospect</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="body" class="thought-category">
+                    <h3>Body Image & Health Thoughts</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm disgusting"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Hide body, avoid mirrors, restrict eating</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm having negative feelings about my appearance today</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm too fat/thin/short/tall"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Obsess over changing body, avoid social situations</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm comparing my body to others or idealized images</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"Everyone is staring at my [body part]"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Cover up, avoid certain activities or clothes</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling self-conscious about my appearance</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll never be attractive"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Give up on appearance, avoid dating</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm struggling with self-image and comparing myself to others</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"This pain means something serious is wrong"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Catastrophize about health, avoid activity</div>
+                            <div class="information">💡 <strong>As information:</strong> My body is experiencing discomfort and I'm worried about the cause</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm getting old and ugly"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Obsess over aging signs, spend excessively on anti-aging</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm noticing changes in my appearance and feeling anxious about aging</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I need to exercise every day or I'm lazy"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Exercise compulsively or give up when missing days</div>
+                            <div class="information">💡 <strong>As information:</strong> I have strong beliefs about fitness and may be applying them rigidly</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I ate too much, I have no willpower"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Restrict eating the next day, feel shame about food</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm judging my eating and may have unrealistic expectations</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I look terrible in photos"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Avoid being photographed, delete all photos of myself</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling critical of my appearance in this moment</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm broken/damaged goods"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Believe I can't be healed or loved</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm struggling with trauma or health issues and feeling hopeless</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="work" class="thought-category">
+                    <h3>Work & Career Thoughts</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"I don't deserve this promotion"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Don't apply, downplay qualifications</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm experiencing imposter syndrome about my capabilities</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm going to get fired"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Overwork, avoid taking risks or expressing opinions</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling insecure about my job performance or security</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I hate my job"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Become miserable, stop trying, quit impulsively</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm dissatisfied with my current work situation</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm not cut out for this career"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Change careers impulsively, avoid challenges</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm experiencing difficulty and questioning my fit</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'll never be successful"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Stop pursuing goals, settle for less</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling discouraged about my progress toward success</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I have to work harder than everyone else"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Overwork, burn out, become resentful</div>
+                            <div class="information">💡 <strong>As information:</strong> I may be experiencing workplace inequality or have perfectionist tendencies</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm too old to change careers"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Stay in unsatisfying job, believe change is impossible</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm worried about age discrimination and starting over</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I can't take time off"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Never take vacation, work when sick</div>
+                            <div class="information">💡 <strong>As information:</strong> I feel pressure to be constantly productive</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"My coworkers don't like me"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Avoid workplace social interactions, become paranoid</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling insecure about workplace relationships</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I'm replaceable"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Overwork to prove value, fear automation</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm worried about job security and my unique contribution</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="impulse" class="thought-category">
+                    <h3>Impulse & Urge Thoughts</h3>
+                    <div class="thought-grid">
+                        <div class="thought-card">
+                            <div class="thought-text">"I need this right now"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Buy impulsively, act on every desire</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm experiencing a strong want or craving</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I have to check my phone"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Constantly check device, interrupt activities</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling an urge for stimulation or connection</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I should eat this even though I'm not hungry"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Eat emotionally, ignore body signals</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm seeking comfort or avoiding feelings through food</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I need to respond to this email immediately"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Drop everything to respond, feel constant urgency</div>
+                            <div class="information">💡 <strong>As information:</strong> I feel pressure to be constantly available</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I have to say yes to this request"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Overcommit, ignore own needs</div>
+                            <div class="information">💡 <strong>As information:</strong> I struggle with boundaries and pleasing others</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I need a drink to relax"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Use substances to cope with stress</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling stressed and seeking relief</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I have to organize everything right now"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Drop other priorities to organize compulsively</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling out of control and seeking order</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I need to prove I'm right"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Argue extensively, research obsessively to win</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling challenged and want validation</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I have to fix this problem immediately"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Drop everything to solve an issue that could wait</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling anxious about an unresolved situation</div>
+                        </div>
+                        <div class="thought-card">
+                            <div class="thought-text">"I should delete all my social media accounts"</div>
+                            <div class="instruction">📋 <strong>As instruction:</strong> Make dramatic changes in emotional moments</div>
+                            <div class="information">💡 <strong>As information:</strong> I'm feeling overwhelmed by social media and need boundaries</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <h2>Transform Your Relationship with Your Mind</h2>
+            <p>This simple shift in perspective can reduce anxiety, increase resilience, and give you back control over your life. Your thoughts will always be there, but now you know: they're just information, and you get to choose what to do with it.</p>
+            <button class="btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Start Your Practice Today</button>
+        </div>
+    </div>
+
+    <script>
+        function showExplanation(num) {
+            // Hide all explanations
+            document.querySelectorAll('.explanation').forEach(el => {
+                el.classList.remove('show');
+            });
+            
+            // Show the selected explanation
+            const explanation = document.getElementById(`explanation-${num}`);
+            if (explanation) {
+                explanation.classList.add('show');
+            }
+        }
+
+        function showCategory(categoryName) {
+            // Hide all categories
+            document.querySelectorAll('.thought-category').forEach(category => {
+                category.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-btn').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected category with animation
+            const selectedCategory = document.getElementById(categoryName);
+            if (selectedCategory) {
+                setTimeout(() => {
+                    selectedCategory.classList.add('active');
+                }, 150);
+            }
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Clear search when switching categories
+            document.getElementById('thoughtSearch').value = '';
+            showAllCards();
+        }
+
+        function searchThoughts() {
+            const searchTerm = document.getElementById('thoughtSearch').value.toLowerCase();
+            const allCards = document.querySelectorAll('.thought-card');
+            let hasResults = false;
+            
+            allCards.forEach(card => {
+                const thoughtText = card.querySelector('.thought-text').textContent.toLowerCase();
+                const instructionText = card.querySelector('.instruction').textContent.toLowerCase();
+                const informationText = card.querySelector('.information').textContent.toLowerCase();
+                
+                if (thoughtText.includes(searchTerm) || 
+                    instructionText.includes(searchTerm) || 
+                    informationText.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // If searching, show all categories
+            if (searchTerm.length > 0) {
+                document.querySelectorAll('.thought-category').forEach(category => {
+                    category.classList.add('active');
+                });
+                document.querySelectorAll('.tab-btn').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+            } else {
+                // If no search term, go back to normal category view
+                document.querySelectorAll('.thought-category').forEach(category => {
+                    category.classList.remove('active');
+                });
+                document.getElementById('anxiety').classList.add('active');
+                document.querySelector('.tab-btn').classList.add('active');
+                showAllCards();
+            }
+        }
+
+        function showAllCards() {
+            document.querySelectorAll('.thought-card').forEach(card => {
+                card.style.display = 'block';
+            });
+        }
+
+        // Enhanced scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Observe all sections for scroll animations
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Add staggered animation to thought cards
+            const cards = document.querySelectorAll('.thought-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Add sparkle effect to hero section
+            createSparkles();
+        });
+
+        function createSparkles() {
+            const hero = document.querySelector('.hero');
+            const sparkleCount = 20;
+
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.cssText = `
+                    position: absolute;
+                    width: 4px;
+                    height: 4px;
+                    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation: sparkle ${2 + Math.random() * 3}s ease-in-out infinite;
+                    animation-delay: ${Math.random() * 2}s;
+                `;
+                hero.appendChild(sparkle);
+            }
+
+            // Add sparkle animation keyframes
+            if (!document.querySelector('#sparkle-styles')) {
+                const style = document.createElement('style');
+                style.id = 'sparkle-styles';
+                style.textContent = `
+                    @keyframes sparkle {
+                        0%, 100% { opacity: 0; transform: scale(0); }
+                        50% { opacity: 1; transform: scale(1); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+</body>
+</html>
